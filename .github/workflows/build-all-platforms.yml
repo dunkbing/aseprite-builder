@@ -268,12 +268,13 @@ jobs:
             **Downloads:**
             - Windows: Aseprite-${{ needs.fetch-version.outputs.version }}-Windows.zip
             - Linux: Aseprite-${{ needs.fetch-version.outputs.version }}-Linux.tar.gz (portable) / .deb (package)
-            - macOS (Apple Silicon): Aseprite-${{ needs.fetch-version.outputs.version }}-macOS-arm64.zip
+            - macOS (Apple Silicon): Aseprite-${{ needs.fetch-version.outputs.version }}-macOS-arm64.dmg
             
             **Note:** These builds are for personal use only. Please support the developers by purchasing Aseprite at https://www.aseprite.org/
           files: |
             artifacts/**/*.zip
             artifacts/**/*.tar.gz
             artifacts/**/*.deb
+            artifacts/**/*.dmg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

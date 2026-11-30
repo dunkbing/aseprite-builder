@@ -102,14 +102,19 @@ jobs:
           touch build/bin/Aseprite.app
           ls -la "$RES"/*.icns
 
-      - name: Create Portable Package
+      - name: Create DMG
         run: |
-          cd build/bin
-          echo '# This file is here so Aseprite behaves as a portable program' > aseprite.ini
-          zip -r $GITHUB_WORKSPACE/Aseprite-${{ steps.version.outputs.version }}-macOS-arm64.zip Aseprite.app aseprite.ini
+          # A disk image keeps the bundle's permissions intact and isn't
+          # double-zipped like a .zip inside the artifact archive.
+          STAGING=$RUNNER_TEMP/dmg
+          mkdir -p "$STAGING"
+          cp -R build/bin/Aseprite.app "$STAGING/"
+          ln -s /Applications "$STAGING/Applications"
+          hdiutil create -volname Aseprite -srcfolder "$STAGING" -ov -format UDZO \
+            "$GITHUB_WORKSPACE/Aseprite-${{ steps.version.outputs.version }}-macOS-arm64.dmg"
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Aseprite-${{ steps.version.outputs.version }}-macOS-arm64
-          path: Aseprite-${{ steps.version.outputs.version }}-macOS-arm64.zip
+          path: Aseprite-${{ steps.version.outputs.version }}-macOS-arm64.dmg
